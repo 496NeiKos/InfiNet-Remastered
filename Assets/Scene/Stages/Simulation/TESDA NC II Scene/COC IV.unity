@@ -32309,7 +32309,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1541454087}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: FileExplorerController, Assembly-CSharp
         m_MethodName: Open
         m_Mode: 1
@@ -34839,7 +34839,7 @@ MonoBehaviour:
   m_Content: {fileID: 1028142119}
   m_Horizontal: 1
   m_Vertical: 1
-  m_MovementType: 1
+  m_MovementType: 2
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
@@ -49875,8 +49875,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0007986969}
-  m_SizeDelta: {x: 0, y: 161.32}
+  m_AnchoredPosition: {x: -0, y: 0}
+  m_SizeDelta: {x: 0, y: 265.62}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &306211263
 MonoBehaviour:
@@ -58015,8 +58015,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 300}
+  m_AnchoredPosition: {x: -0, y: 0}
+  m_SizeDelta: {x: 0, y: 688.52}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &347399157
 MonoBehaviour:
@@ -58550,7 +58550,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &352063346
 RectTransform:
   m_ObjectHideFlags: 0
@@ -59111,7 +59111,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 638507256}
   m_HandleRect: {fileID: 638507255}
   m_Direction: 0
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -77709,7 +77709,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &471113941
 RectTransform:
   m_ObjectHideFlags: 0
@@ -81587,7 +81587,7 @@ MonoBehaviour:
   m_Content: {fileID: 306211262}
   m_Horizontal: 1
   m_Vertical: 1
-  m_MovementType: 1
+  m_MovementType: 2
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
@@ -84605,7 +84605,7 @@ MonoBehaviour:
   m_Content: {fileID: 347399156}
   m_Horizontal: 1
   m_Vertical: 1
-  m_MovementType: 1
+  m_MovementType: 2
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
@@ -105726,7 +105726,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 300}
+  m_SizeDelta: {x: 0, y: 435.59}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &654634988
 MonoBehaviour:
@@ -167622,8 +167622,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 17.000477}
-  m_SizeDelta: {x: 0, y: 300}
+  m_AnchoredPosition: {x: 0, y: 16.999994}
+  m_SizeDelta: {x: 0, y: 448.63}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1028142120
 MonoBehaviour:
@@ -170888,10 +170888,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7737435ac95dba49b91692bcf19f1c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContextMenuController
-  targetDropdown: {fileID: 153650388}
+  targetDropdown: {fileID: 0}
   blocker: {fileID: 1853668445}
-  propertiesBtn: {fileID: 908523747}
-  propertiesTarget: {fileID: 1379312076}
+  propertiesBtn: {fileID: 0}
+  propertiesTarget: {fileID: 0}
 --- !u!224 &1044634505
 RectTransform:
   m_ObjectHideFlags: 0
@@ -230619,8 +230619,8 @@ MonoBehaviour:
   startMenuPanel: {fileID: 1553674386}
   serverManagerIcon: {fileID: 475770407}
   rdConnectionIcon: {fileID: 1526065591}
-  networkSharingCenter: {fileID: 1379312077}
-  serverManager: {fileID: 1826020504}
+  networkSharingCenter: {fileID: 0}
+  serverManager: {fileID: 0}
   clientDefaults:
     ComputerName: Client_PC-001
     LocalUserName: User_01
@@ -235927,7 +235927,7 @@ MonoBehaviour:
   m_Content: {fileID: 986060740}
   m_Horizontal: 1
   m_Vertical: 1
-  m_MovementType: 1
+  m_MovementType: 2
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
@@ -257239,7 +257239,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 736543286}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: RDConnectionAppController, Assembly-CSharp
         m_MethodName: Open
         m_Mode: 1
@@ -294826,7 +294826,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1737752775
 RectTransform:
   m_ObjectHideFlags: 0
@@ -311350,8 +311350,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 310511323}
   m_HandleRect: {fileID: 310511322}
   m_Direction: 2
-  m_Value: -0.000026927275
-  m_Size: 0.9433333
+  m_Value: 0.89736176
+  m_Size: 0.6308094
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -317987,7 +317987,7 @@ MonoBehaviour:
   m_Content: {fileID: 654634987}
   m_Horizontal: 1
   m_Vertical: 1
-  m_MovementType: 1
+  m_MovementType: 2
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
@@ -321467,17 +321467,17 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 336149647}
+  - {fileID: 437191105}
+  - {fileID: 1793846466}
+  - {fileID: 2034672873}
+  - {fileID: 978944781}
   - {fileID: 153650389}
   - {fileID: 1077798363}
   - {fileID: 1379312080}
   - {fileID: 1826020503}
   - {fileID: 1541454086}
   - {fileID: 736543285}
-  - {fileID: 336149647}
-  - {fileID: 437191105}
-  - {fileID: 1793846466}
-  - {fileID: 2034672873}
-  - {fileID: 978944781}
   m_Father: {fileID: 685948258}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -331012,7 +331012,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1961499274
 RectTransform:
   m_ObjectHideFlags: 0
@@ -335480,7 +335480,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1994260540
 RectTransform:
   m_ObjectHideFlags: 0

@@ -226,6 +226,7 @@ public class WindowsSecurityController : MonoBehaviour
     public void Open()
     {
         gameObject.SetActive(true);
+        gameObject.SetActive(true);
         _scanState      = ScanState.Idle;
         _lastScanResult = GenerateRandomScanResult();
 

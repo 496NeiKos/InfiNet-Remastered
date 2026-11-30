@@ -156,6 +156,7 @@ public class DefragController : MonoBehaviour
     public void Open()
     {
         gameObject.SetActive(true);
+        gameObject.SetActive(true);
         PopulateDriveList();
 
         SetInteractable(analyzeBtn,  false);
