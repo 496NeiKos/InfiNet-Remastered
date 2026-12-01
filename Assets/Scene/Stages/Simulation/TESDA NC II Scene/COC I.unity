@@ -101092,9 +101092,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1430256215}
-        m_TargetAssemblyTypeName: ScoreProgressPanelController, Assembly-CSharp
-        m_MethodName: Open
+      - m_Target: {fileID: 1767337444}
+        m_TargetAssemblyTypeName: MainSettingPanelController, Assembly-CSharp
+        m_MethodName: OpenScoreProgress
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -170695,7 +170695,7 @@ MonoBehaviour:
   inventoryToggleButton: {fileID: 1101979438}
   resetButton: {fileID: 0}
   exitButton: {fileID: 0}
-  scoreProgressPanel: {fileID: 0}
+  scoreProgressPanel: {fileID: 1430256215}
 --- !u!1 &1769621561
 GameObject:
   m_ObjectHideFlags: 0
@@ -183330,7 +183330,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1922951119
 Transform:
   m_ObjectHideFlags: 0

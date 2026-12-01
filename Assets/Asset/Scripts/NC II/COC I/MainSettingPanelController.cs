@@ -75,6 +75,7 @@ public class MainSettingPanelController : MonoBehaviour
 
     public void OpenScoreProgress()
     {
+        ClosePanel();
         scoreProgressPanel?.Open();
     }
 
