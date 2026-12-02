@@ -1,4 +1,4 @@
-/*
+﻿/*
  * ================================================================
  *  UNITY SETUP GUIDE — ServerManagerController (COC III)
  * ================================================================
@@ -56,8 +56,6 @@
  *      │     │     └── DashboardPanelController  → dashboardPanel
  *      │     ├── Local Server Panel     → localServerPanelGO  (INACTIVE)
  *      │     │     └── LocalServerPanelController  → localServerPanel
- *      │     └── Role Placeholder Panel → rolePlaceholderPanelGO  (INACTIVE)
- *      │           └── PlaceholderTMP   TMP_Text "Content not available in simulation."
  *      │
  *      ├── System Properties Remote Panel  → SystemPropertiesRemoteController
  *      │     (sibling of Main Panel, child of Server Manager Panel; starts INACTIVE)
@@ -112,7 +110,6 @@
  *
  *    dashboardPanelGO     → Main Panel/Dashboard Panel (GameObject)
  *    localServerPanelGO   → Main Panel/Local Server Panel (GameObject)
- *    rolePlaceholderPanelGO → Main Panel/Role Placeholder Panel (GameObject)
  *    dashboardPanel       → DashboardPanelController on Dashboard Panel
  *    localServerPanel     → LocalServerPanelController on Local Server Panel
  *
@@ -140,12 +137,10 @@
  *  ── HOW IT WORKS ─────────────────────────────────────────────────
  *    Gate Overlay blocks interaction until PCRenamed && IPConfigured.
  *    On Open(): tree buttons are rebuilt from installed roles, Dashboard is shown.
- *    Tree buttons (Dashboard, Local Server, role buttons) call ShowDashboard(),
- *    ShowLocalServer(), or ShowRolePlaceholder() respectively.
- *    SetMainPanel() deactivates all three content panels then activates the chosen one.
+ *    Tree buttons (Dashboard, Local Server) call ShowDashboard() or ShowLocalServer() respectively. Role buttons are inert — clicking them does nothing.
+ *    SetMainPanel() deactivates both content panels then activates the chosen one.
  *    SelectTreeButton() resets all tree button colors then highlights the chosen one.
- *    RefreshTreeRoleButtons() is called by RoleWizardController.Install() so the
- *    tree updates immediately when a role finishes installing (before wizard closes).
+ *    RefreshTreeRoleButtons() is called by RoleWizardController.Install() so the tree updates immediately when a role finishes installing (before wizard closes).
  *    RefreshDashboard() is also called by RoleWizardController.Install() so tile
  *    count and summary stay in sync.
  *    Notification flag (TopBar) shows when ADDS installed && !IsDomainController.
@@ -153,6 +148,7 @@
  * ================================================================
  */
 
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -192,7 +188,8 @@ public class ServerManagerController : MonoBehaviour
     [Header("Notification & Gate")]
     [SerializeField] private GameObject notificationArea;
     [SerializeField] private Button     promotionFlag;
-    //[SerializeField] private GameObject gateOverlay;
+    [SerializeField] private GameObject gateOverlay;
+    [SerializeField] private TMP_Text   gateCountdownTMP;
 
     // ── Tree Panel ────────────────────────────────────────────────────────────
 
@@ -207,7 +204,6 @@ public class ServerManagerController : MonoBehaviour
     [Header("Main Panel — Views")]
     [SerializeField] private GameObject dashboardPanelGO;
     [SerializeField] private GameObject localServerPanelGO;
-    [SerializeField] private GameObject rolePlaceholderPanelGO;
 
     // ── Panel Controllers ─────────────────────────────────────────────────────
 
@@ -278,7 +274,7 @@ public class ServerManagerController : MonoBehaviour
     private void Update()
     {
         if (!gameObject.activeSelf) return;
-        //RefreshGate();
+        RefreshButtonGating();
         RefreshNotification();
         RefreshToolsVisibility();
     }
@@ -287,10 +283,23 @@ public class ServerManagerController : MonoBehaviour
 
     public void Open()
     {
+        var state = ServerVirtualOSManager.Instance?.ServerState;
+        bool ready = state != null && state.PCRenamed && state.IPConfigured;
+
+        if (!ready)
+        {
+            if (gateOverlay != null && !gateOverlay.activeSelf)
+            {
+                gateOverlay.SetActive(true);
+                GameManager.Instance.StartCoroutine(GateCountdown());
+            }
+            ActivityLogManager.Log("Server Manager blocked: pre-configuration incomplete.", ActivityLogManager.EntryType.Action);
+            return;
+        }
+
         gameObject.SetActive(true);
         CloseToolsMenu();
 
-        var state = ServerVirtualOSManager.Instance?.ServerState;
         if (state != null) state.ServerManagerOpened = true;
 
         RefreshTreeRoleButtons();
@@ -333,12 +342,6 @@ public class ServerManagerController : MonoBehaviour
         if (state != null) state.LocalServerTabVisited = true;
     }
 
-    public void ShowRolePlaceholder(Button selectedBtn)
-    {
-        SetMainPanel(rolePlaceholderPanelGO);
-        SelectTreeButton(selectedBtn);
-    }
-
     // ── Tree Panel Management ─────────────────────────────────────────────────
 
     /// <summary>
@@ -377,7 +380,6 @@ public class ServerManagerController : MonoBehaviour
                 SetTreeButtonColor(btn, treeButtonNormalColor);
 
                 var captured = btn;
-                btn.onClick.AddListener(() => ShowRolePlaceholder(captured));
                 _treeRoleButtons.Add(btn);
             }
         }
@@ -407,7 +409,6 @@ public class ServerManagerController : MonoBehaviour
     {
         dashboardPanelGO?.SetActive(false);
         localServerPanelGO?.SetActive(false);
-        rolePlaceholderPanelGO?.SetActive(false);
         target?.SetActive(true);
     }
 
@@ -454,15 +455,26 @@ public class ServerManagerController : MonoBehaviour
         _                                => false
     };
 
-   //private void RefreshGate()
-   // {
-   //     if (gateOverlay == null) return;
-   //     var state = ServerVirtualOSManager.Instance?.ServerState;
-   //     bool ready = state != null && state.PCRenamed && state.IPConfigured;
-   //     gateOverlay.SetActive(!ready);
-   //     if (addRolesBtn  != null) addRolesBtn.interactable  = ready;
-   //     if (toolsMenuBtn != null) toolsMenuBtn.interactable = ready;
-   // }
+    private void RefreshButtonGating()
+    {
+        var state = ServerVirtualOSManager.Instance?.ServerState;
+        bool ready = state != null && state.PCRenamed && state.IPConfigured;
+        if (addRolesBtn  != null) addRolesBtn.interactable  = ready;
+        if (toolsMenuBtn != null) toolsMenuBtn.interactable = ready;
+    }
+
+    private IEnumerator GateCountdown()
+    {
+        int seconds = 5;
+        while (seconds > 0)
+        {
+            if (gateCountdownTMP != null) gateCountdownTMP.text = seconds.ToString();
+            yield return new WaitForSeconds(1f);
+            seconds--;
+        }
+        if (gateCountdownTMP != null) gateCountdownTMP.text = string.Empty;
+        if (gateOverlay != null) gateOverlay.SetActive(false);
+    }
 
     private void RefreshNotification()
     {

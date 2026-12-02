@@ -213,13 +213,14 @@ public class COCScoreManager : MonoBehaviour
 
         _scores[_activeCOC] = new COCScoreData
         {
-            isPlayed       = true,
-            difficulty     = _difficulty,
-            performancePts = perf,
-            accuracyPts    = acc,
-            timePts        = time,
-            totalPts       = tot,
-            elapsedSeconds = _elapsedSeconds
+            isPlayed           = true,
+            difficulty         = _difficulty,
+            performancePts     = perf,
+            accuracyPts        = acc,
+            timePts            = time,
+            totalPts           = tot,
+            elapsedSeconds     = _elapsedSeconds,
+            completionDateTime = System.DateTime.UtcNow.AddHours(8)
         };
     }
 

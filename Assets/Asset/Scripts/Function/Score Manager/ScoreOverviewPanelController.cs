@@ -62,6 +62,8 @@ public class ScoreOverviewPanelController : MonoBehaviour
         public TMP_Text   timeDurationValue;
         public TMP_Text   totalValue;
         public TMP_Text   notPlayedLabel;
+        public TMP_Text   completionDateValue;
+        public TMP_Text   timeAttemptValue;
     }
 
     [SerializeField] private GameObject       panel;
@@ -202,11 +204,13 @@ public class ScoreOverviewPanelController : MonoBehaviour
 
             if (!data.isPlayed)
             {
-                SetText(section.difficultyLabel,   "—");
-                SetText(section.performanceValue,  "0");
-                SetText(section.accuracyValue,     "0");
-                SetText(section.timeDurationValue, "0");
-                SetText(section.totalValue,        "0");
+                SetText(section.difficultyLabel,    "—");
+                SetText(section.performanceValue,   "0");
+                SetText(section.accuracyValue,      "0");
+                SetText(section.timeDurationValue,  "0");
+                SetText(section.totalValue,         "0");
+                SetText(section.completionDateValue, "—");
+                SetText(section.timeAttemptValue,   "—");
                 if (section.notPlayedLabel != null)
                     section.notPlayedLabel.gameObject.SetActive(true);
             }
@@ -214,11 +218,13 @@ public class ScoreOverviewPanelController : MonoBehaviour
             {
                 bool hard = data.difficulty == Difficulty.Hard;
 
-                SetText(section.difficultyLabel,   data.difficulty.ToString());
-                SetText(section.performanceValue,  $"{data.performancePts:F1}");
-                SetText(section.accuracyValue,     $"{data.accuracyPts:F1}");
-                SetText(section.timeDurationValue, hard ? $"{data.timePts:F1}" : "N/A");
-                SetText(section.totalValue,        $"{data.totalPts:F1}");
+                SetText(section.difficultyLabel,    data.difficulty.ToString());
+                SetText(section.performanceValue,   $"{data.performancePts:F1}");
+                SetText(section.accuracyValue,      $"{data.accuracyPts:F1}");
+                SetText(section.timeDurationValue,  hard ? $"{data.timePts:F1}" : "N/A");
+                SetText(section.totalValue,         $"{data.totalPts:F1}");
+                SetText(section.completionDateValue, data.completionDateTime.ToString("M/d/yyyy"));
+                SetText(section.timeAttemptValue,   data.completionDateTime.ToString("h:mm tt"));
                 if (section.notPlayedLabel != null)
                     section.notPlayedLabel.gameObject.SetActive(false);
             }
