@@ -294,6 +294,15 @@ public class WalkthroughGuideManager : MonoBehaviour
         RefreshFrame();
     }
 
+    // Called by TopicManager when the user switches topics — clears the queue so the tab
+    // is never gated behind a guide that belongs to a different topic's context.
+    public void DismissForTopicSwitch()
+    {
+        if (!_isShowing) return;
+        _queue.Clear();
+        HidePanel();
+    }
+
     private void HidePanel()
     {
         _isShowing = false;

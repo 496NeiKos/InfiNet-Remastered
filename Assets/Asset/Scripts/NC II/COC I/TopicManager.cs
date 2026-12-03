@@ -178,6 +178,8 @@ public class TopicManager : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.IsEditorOpen)
             GameManager.Instance.CloseEditor();
 
+        WalkthroughGuideManager.Instance?.DismissForTopicSwitch();
+
         // Each topic manager owns its own popup. Close all of them so whichever
         // one is currently open gets dismissed before the topic containers swap.
         NCIITaskListManager.Instance?.CloseCurrentGroupPopup();
