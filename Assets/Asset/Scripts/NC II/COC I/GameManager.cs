@@ -73,6 +73,7 @@ public class GameManager : MonoBehaviour
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
 
         if (WalkthroughGuideManager.Instance != null && WalkthroughGuideManager.Instance.IsShowing) return;
+        if (SpotlightGuideUIManager.Instance != null && SpotlightGuideUIManager.Instance.IsActive) return;
 
         // Close overlay panels from topmost to bottommost before touching the editor.
         if (HardwareInfoPanel.Instance != null && HardwareInfoPanel.Instance.gameObject.activeSelf)
